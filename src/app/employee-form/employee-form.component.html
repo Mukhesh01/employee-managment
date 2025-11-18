@@ -1,0 +1,123 @@
+<!-- <h2 >{{isEditing?'Edit' :'Create' }} Employee</h2>
+<h3 *ngIf="successMessage" class="successColor">Data inserted</h3>
+ <div *ngIf="errorMessage !=''">
+    {{errorMessage}}
+ </div>
+<form (ngSubmit)="onSubmit()" #form="ngForm">
+    <div>
+        <label>First Name</label>
+    <input type="text" #fName="ngModel" required placeholder="First Name" name="firstName" [(ngModel)]="employee.firstName" />
+    <div class="errorColor">
+        @if(fName.touched && fName.errors?.['required']){
+            <span>This field requried</span>
+        }
+        @else if (fName.touched && fName.errors?.['minlength']) {
+            <span>Minimum 4 charecters requried</span>
+        }
+        
+    </div>
+    </div>
+    <div>
+        <label>Last Name</label>
+    <input type="text"  #lName="ngModel" required placeholder="Last Name" name="lastName" [(ngModel)]="employee.lastName"/>
+    <div class="errorColor">
+        @if(lName.touched && lName.errors?.['required']){
+            <span>This field requried</span>
+        }
+        
+    </div>
+    </div>
+    <div>
+        <label>Email</label>
+    <input type="text" name="email" placeholder="Email" [(ngModel)]="employee.email"   #email="ngModel" required />
+    <div class="errorColor">
+        @if(email.touched && email.errors?.['required']){
+            <span>This field requried</span>
+        }
+        
+    </div>
+    </div>
+    <div>
+        <label>Phone</label>
+    <input type="number"   #phone="ngModel" required  name="phone" placeholder="Phone" [(ngModel)]="employee.phone"/>
+    <div class="errorColor">
+        @if(phone.touched && phone.errors?.['required']){
+            <span>This field requried</span>
+        }
+        
+    </div>
+    </div>
+    <div>
+        <label>Position</label>
+    <input type="text"   #position="ngModel" required   name="position" placeholder="Position" [(ngModel)]="employee.position"/>
+     <div class="errorColor">
+        @if(position.touched && position.errors?.['required']){
+            <span>This field requried</span>
+        }
+        
+    </div>
+    
+    </div>
+    <button type="submit" [disabled]="form.invalid">{{isEditing?'Edit' :'Create' }}</button>
+</form> -->
+
+
+<h2 class="text-center my-5">{{isEditing? 'Edit'  : 'Create'}} Employee</h2>
+
+<div class="text-danger text-center" *ngIf="errorMessage != ''">
+    {{errorMessage}}
+</div>
+
+<form *ngIf="errorMessage === ''" (ngSubmit)="onSubmit()" #employeeForm="ngForm" class="border rounded p-5 w-50 mb-5 mx-auto">
+
+    <div class="mb-3">
+        <label class="form-label">First Name<span class="text-danger">*</span></label>
+        <input required #firstName="ngModel" class="form-control" type="text" name="firstName" [(ngModel)]="employee.firstName"/>
+    
+        <div *ngIf="firstName.invalid && (firstName.touched || firstName.dirty)">
+            <div class="text-danger" *ngIf="firstName.errors?.['required']">First Name is required.</div>
+        </div>
+    
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Last Name<span class="text-danger">*</span></label>
+        <input required #lastName="ngModel" class="form-control" type="text" name="lastName" [(ngModel)]="employee.lastName"/>
+    
+        <div *ngIf="lastName.invalid && (lastName.touched || lastName.dirty)">
+            <div class="text-danger" *ngIf="lastName.errors?.['required']">Last Name is required.</div>
+        </div>
+    
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Phone<span class="text-danger">*</span></label>
+        <input required #phone="ngModel" class="form-control" type="phone" name="phone" [(ngModel)]="employee.phone"/>
+    
+        <div *ngIf="phone.invalid && (phone.touched || phone.dirty)">
+            <div class="text-danger" *ngIf="phone.errors?.['required']">Phone is required.</div>
+        </div>
+
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email<span class="text-danger">*</span></label>
+        <input required email #email="ngModel" class="form-control" type="email" name="email" [(ngModel)]="employee.email"/>
+    
+        <div *ngIf="email.invalid && (email.touched || email.dirty)">
+            <div class="text-danger" *ngIf="email.errors?.['required']">Email is required.</div>
+            <div class="text-danger" *ngIf="email.errors?.['email']">Email is invalid.</div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Position<span class="text-danger">*</span></label>
+        <input required #position="ngModel" class="form-control" type="text" name="position" [(ngModel)]="employee.position"/>
+    
+        <div *ngIf="position.invalid && (position.touched || position.dirty)">
+            <div class="text-danger" *ngIf="position.errors?.['required']">Position is required.</div>
+        </div>
+    </div>
+
+    <button class="btn btn-primary" type="submit" [disabled]="employeeForm.invalid">{{isEditing? 'Edit'  : 'Create'}}</button>
+</form>
